@@ -442,7 +442,6 @@ _If you are upgrading: please see [`UPGRADING.md`](UPGRADING.md#110)._
 <!-- PR links (sorted by PR number in descending order) -->
 
 [#526]: https://github.com/munich-quantum-toolkit/templates/pull/526
-
 [#525]: https://github.com/munich-quantum-toolkit/templates/pull/525
 [#524]: https://github.com/munich-quantum-toolkit/templates/pull/524
 [#514]: https://github.com/munich-quantum-toolkit/templates/pull/514
