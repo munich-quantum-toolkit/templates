@@ -42,7 +42,8 @@ or another automatic versioning tool. A release-preparation PR must:
   the bottom of the file.
 - Add or finalize the corresponding `UPGRADING.md` section and update the
   changelog and upgrade-guide version links.
-- Use the release title `🔖 Prepare release of \`vX.Y.Z\`` and verify the
-  Release Drafter draft proposes the same version after the PR is merged.
+- Use the release title
+  `🔖 Prepare release of \`vX.Y.Z\``. After the PR is merged, dispatch `.github/workflows/release.yml`
+  with the prepared version.
 - Do not create or publish the Git tag or GitHub release unless the human has
   explicitly authorized that external action.
