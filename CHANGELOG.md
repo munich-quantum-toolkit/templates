@@ -10,10 +10,12 @@ releases may include breaking changes.
 
 ## [Unreleased]
 
+## [1.7.1] - 2026-12-01
+
 ### Changed
 
-- ⬆️ Update [munich-quantum-toolkit/workflows] to `v3.0.0` ([#526])
-  ([**@denialhaag**])
+- 📝 Remove platform-specific virtual environment setup from the `uv`
+  installation example ([#531]) ([**@denialhaag**])
 - ⬆️ Update prek to 0.6.0 ([#525]) ([**@denialhaag**])
 - 📝 Link contribution guide to the default documentation version ([#524])
   ([**@denialhaag**])
@@ -407,7 +409,8 @@ _If you are upgrading: please see [`UPGRADING.md`](UPGRADING.md#110)._
 
 <!-- Version links -->
 
-[unreleased]: https://github.com/munich-quantum-toolkit/templates/compare/v1.7.0...HEAD
+[unreleased]: https://github.com/munich-quantum-toolkit/templates/compare/v1.7.1...HEAD
+[1.7.1]: https://github.com/munich-quantum-toolkit/templates/releases/tag/v1.7.1
 [1.7.0]: https://github.com/munich-quantum-toolkit/templates/releases/tag/v1.7.0
 [1.6.0]: https://github.com/munich-quantum-toolkit/templates/releases/tag/v1.6.0
 [1.5.3]: https://github.com/munich-quantum-toolkit/templates/releases/tag/v1.5.3
@@ -441,7 +444,7 @@ _If you are upgrading: please see [`UPGRADING.md`](UPGRADING.md#110)._
 
 <!-- PR links (sorted by PR number in descending order) -->
 
-[#526]: https://github.com/munich-quantum-toolkit/templates/pull/526
+[#531]: https://github.com/munich-quantum-toolkit/templates/pull/531
 [#525]: https://github.com/munich-quantum-toolkit/templates/pull/525
 [#524]: https://github.com/munich-quantum-toolkit/templates/pull/524
 [#514]: https://github.com/munich-quantum-toolkit/templates/pull/514
@@ -549,4 +552,3 @@ _If you are upgrading: please see [`UPGRADING.md`](UPGRADING.md#110)._
 [Keep a Changelog]: https://keepachangelog.com/en/1.1.0/
 [Common Changelog]: https://common-changelog.org
 [Semantic Versioning]: https://semver.org/spec/v2.0.0.html
-[munich-quantum-toolkit/workflows]: https://github.com/munich-quantum-toolkit/workflows
