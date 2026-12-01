@@ -426,10 +426,10 @@ guidelines and workflows, see {doc}`contributing`.
 
 <!-- Links -->
 
-{%- if project_type == "c++-python" %}
+{% if project_type == "c++-python" -%}
 [FetchContent]: <https://cmake.org/cmake/help/latest/module/FetchContent.html>
 [git-submodule]: <https://git-scm.com/docs/git-submodule>
-{%- endif %}
+{% endif -%}
 [nox]: <https://nox.thea.codes/en/stable/>
 [prek]: <https://prek.j178.dev>
 [uv]: <https://docs.astral.sh/uv/>

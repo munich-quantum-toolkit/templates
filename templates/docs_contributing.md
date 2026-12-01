@@ -787,12 +787,12 @@ GitHub, edit the release draft if necessary, and publish the release.
 
 {%- endif %}
 
-<!--- Links --->
+<!-- Links -->
 
-{%- if project_type == "c++-python" %}
+{% if project_type == "c++-python" -%}
 [clion]: <https://www.jetbrains.com/clion/>
 [vscode]: <https://code.visualstudio.com/>
-{%- endif %}
+{% endif -%}
 [nox]: <https://nox.thea.codes/en/stable/>
 [prek]: <https://prek.j178.dev>
 [ruff]: <https://docs.astral.sh/ruff/>
