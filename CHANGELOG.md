@@ -10,6 +10,11 @@ releases may include breaking changes.
 
 ## [Unreleased]
 
+### Changed
+
+- 📝 Link generated contribution guides to the default documentation version
+  ([#524]) ([**@denialhaag**])
+
 ## [1.7.0] - 2026-11-24
 
 _If you are upgrading: please see [`UPGRADING.md`](UPGRADING.md#170)._
@@ -433,6 +438,7 @@ _If you are upgrading: please see [`UPGRADING.md`](UPGRADING.md#110)._
 
 <!-- PR links -->
 
+[#524]: https://github.com/munich-quantum-toolkit/templates/pull/524
 [#514]: https://github.com/munich-quantum-toolkit/templates/pull/514
 [#513]: https://github.com/munich-quantum-toolkit/templates/pull/513
 [#512]: https://github.com/munich-quantum-toolkit/templates/pull/512
