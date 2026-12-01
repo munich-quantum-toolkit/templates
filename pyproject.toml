@@ -27,7 +27,7 @@ classifiers = [
 ]
 dependencies = [
   "jinja2>=3.1.6",
-  "prek>=0.4.5",
+  "prek>=0.6",
 ]
 
 [[project.authors]]
