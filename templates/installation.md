@@ -54,48 +54,30 @@ See the [uv documentation][uv] for more information.
 
 :::::
 
-::::::{tab-set}
-:sync-group: installer
-
-:::::{tab-item} {code}`uv` _(recommended)_
-:sync: uv
+Install the package in an active Python virtual environment.
 
 ::::{tab-set}
+:sync-group: installer
 
-:::{tab-item} Linux and macOS
+:::{tab-item} {code}`uv` _(recommended)_
+:sync: uv
 
 ```console
-uv venv
-source .venv/bin/activate
 uv pip install mqt.{{package}}
 ```
 
 :::
 
-:::{tab-item} Windows (PowerShell)
-
-```console
-uv venv
-.\.venv\Scripts\Activate.ps1
-uv pip install mqt.{{package}}
-```
-
-:::
-
-::::
-
-:::::
-
-:::::{tab-item} {code}`pip`
+:::{tab-item} {code}`pip`
 :sync: pip
 
 ```console
 python -m pip install mqt.{{package}}
 ```
 
-:::::
+:::
 
-::::::
+::::
 
 {%- if project_type == "c++-python" %}
 In most cases, no compilation is required; a platform-specific prebuilt wheel is
