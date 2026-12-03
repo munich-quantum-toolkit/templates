@@ -6,13 +6,10 @@ of changes, including minor and patch releases, please refer to the
 
 ## [Unreleased]
 
-When updating MQT Templates, remove the `synchronize-release-drafter-template`
-and `release-drafter-categories` inputs from your templating workflow. If you
-call `mqt-templates` directly, remove the corresponding CLI options
-(`--synchronize_release_drafter_template` and `--release_drafter_categories`).
-After switching to the new release workflow, delete the existing
-`.github/release-drafter.yml` and the workflow that runs Release Drafter from
-your repository.
+Remove the `synchronize-release-drafter-template` and
+`release-drafter-categories` inputs from your templating workflow. After
+switching to the new release workflow, delete `.github/release-drafter.yml` and
+the workflow that runs Release Drafter.
 
 ## [1.7.0]
 

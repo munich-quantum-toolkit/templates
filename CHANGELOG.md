@@ -12,14 +12,15 @@ releases may include breaking changes.
 
 ### Changed
 
+- 📝 Document the CD release workflow in the contribution guide ([#538])
+  ([**@denialhaag**])
 - 📝 Use installed distribution metadata in the installation example ([#535])
   ([**@denialhaag**])
 
 ### Removed
 
-- Remove the Release Drafter configuration template and its synchronization and
-  category inputs. The contribution guide now describes the custom release
-  workflow ([#538]) ([**@denialhaag**])
+- 🔥 Remove the Release Drafter configuration template and its synchronization
+  and category inputs ([#538]) ([**@denialhaag**])
 
 ## [1.7.1] - 2026-12-01
 
