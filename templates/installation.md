@@ -87,7 +87,7 @@ downloaded and installed.
 Verify the installation:
 
 ```console
-python -c "import mqt.{{package}}; print(mqt.{{package}}.__version__)"
+python -c "from importlib.metadata import version; print(version('mqt.{{package}}'))"
 ```
 
 This prints the installed package version.
