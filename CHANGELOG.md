@@ -10,6 +10,12 @@ releases may include breaking changes.
 
 ## [Unreleased]
 
+### Removed
+
+- Remove the Release Drafter configuration template and its synchronization and
+  category inputs. The contribution guide now describes the custom release
+  workflow ([#538]) ([**@denialhaag**])
+
 ## [1.7.1] - 2026-12-01
 
 ### Changed
@@ -444,6 +450,7 @@ _If you are upgrading: please see [`UPGRADING.md`](UPGRADING.md#110)._
 
 <!-- PR links (sorted by PR number in descending order) -->
 
+[#538]: https://github.com/munich-quantum-toolkit/templates/pull/538
 [#531]: https://github.com/munich-quantum-toolkit/templates/pull/531
 [#525]: https://github.com/munich-quantum-toolkit/templates/pull/525
 [#524]: https://github.com/munich-quantum-toolkit/templates/pull/524
