@@ -6,6 +6,14 @@ of changes, including minor and patch releases, please refer to the
 
 ## [Unreleased]
 
+When updating MQT Templates, remove the `synchronize-release-drafter-template`
+and `release-drafter-categories` inputs from your templating workflow. If you
+call `mqt-templates` directly, remove the corresponding CLI options
+(`--synchronize_release_drafter_template` and `--release_drafter_categories`).
+After switching to the new release workflow, delete the existing
+`.github/release-drafter.yml` and the workflow that runs Release Drafter from
+your repository.
+
 ## [1.7.0]
 
 This release adds an optional `package` input to the templating action. Set it

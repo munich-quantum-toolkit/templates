@@ -13,7 +13,7 @@ requires = [ "uv-build>=0.13,<0.14" ]
 
 [project]
 name = "mqt-templates"
-version = "1.7.1"
+version = "1.8.0.dev0"
 import-names = [ "mqt.templates" ]
 import-namespaces = [ "mqt" ]
 description = "A collection of templates and a GitHub action to synchronize them"
@@ -66,7 +66,7 @@ mqt-templates = { workspace = true }
 
 [tool.uv.build-backend]
 module-name = "mqt.templates"
-source-include = [ "AGENTS.md", "defaults/**", "templates/**" ]
+source-include = [ "AGENTS.md", "templates/**" ]
 
 
 [tool.ruff]
