@@ -10,6 +10,11 @@ releases may include breaking changes.
 
 ## [Unreleased]
 
+### Changed
+
+- 📝 Use installed distribution metadata in the installation example ([#535])
+  ([**@denialhaag**])
+
 ## [1.7.1] - 2026-12-01
 
 ### Changed
@@ -444,6 +449,7 @@ _If you are upgrading: please see [`UPGRADING.md`](UPGRADING.md#110)._
 
 <!-- PR links (sorted by PR number in descending order) -->
 
+[#535]: https://github.com/munich-quantum-toolkit/templates/pull/535
 [#531]: https://github.com/munich-quantum-toolkit/templates/pull/531
 [#525]: https://github.com/munich-quantum-toolkit/templates/pull/525
 [#524]: https://github.com/munich-quantum-toolkit/templates/pull/524
