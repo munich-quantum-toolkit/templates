@@ -720,29 +720,35 @@ that context helps users.
 ## Releasing a New Version
 
 Open a release PR that sets the project version in {code}`pyproject.toml` to the
-stable release number ({code}`X.Y.Z`). Run {code}`uv lock` and include the
-updated lockfile in the PR.
+stable release number ({code}`X.Y.Z`).
+
+{%- if project_type == "c++-python" %}
+
+Set the project version in the top-level {code}`CMakeLists.txt` to the same
+version and clear the prerelease suffix.
+
+{%- endif %}
 
 {%- if has_changelog_and_upgrade_guide %}
 
-Include the changelog and upgrade guide in the release PR.
+Update the changelog and upgrade guide in the release PR.
 
 - Add a section for the new version to each file and date the changelog entry.
 - Update the version links in both files and check the PR and author links.
 - Review the entries for clarity. Check that the changelog covers noteworthy
   changes since the last release and that the upgrade guide explains how to
   adapt to major or breaking changes.
-- Link to relevant upgrade instructions from the changelog.
+- If the release has upgrade instructions, add a single link to them directly
+  below the release heading in the changelog.
 
 {%- endif %}
 
 After merging the PR into {code}`main`, open the repository's CD workflow in
 [GitHub Actions](https://github.com/{{organization}}/{{repository}}/actions).
 Select **Run workflow**, choose {code}`main`, and enter the same version without
-the {code}`v` prefix. The workflow checks that the versions match and builds the
-packages. After approval in the {code}`release` environment, it creates the
-{code}`vX.Y.Z` tag, publishes the GitHub release, and uploads the packages to
-PyPI if configured.
+the {code}`v` prefix. The workflow checks that the versions match, builds the
+package, creates the {code}`vX.Y.Z` tag, publishes the GitHub release, and
+uploads the packages to PyPI.
 
 <!-- Links -->
 
