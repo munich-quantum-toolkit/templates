@@ -10,14 +10,12 @@
 
 from __future__ import annotations
 
-import json
 import subprocess
 from dataclasses import dataclass
 from pathlib import Path
 
 import jinja2
 
-DEFAULTS_DIR = Path(__file__).absolute().parent.parent.parent.parent / "defaults"
 TEMPLATES_DIR = Path(__file__).absolute().parent.parent.parent.parent / "templates"
 ROOT_DIR = Path().absolute()
 
@@ -54,11 +52,9 @@ def render_templates(
     synchronize_installation_guide: bool,
     synchronize_issue_templates: bool,
     synchronize_pull_request_template: bool,
-    synchronize_release_drafter_template: bool,
     synchronize_renovate_config: bool,
     synchronize_security_policy: bool,
     synchronize_support_resources: bool,
-    release_drafter_categories: str,
 ) -> None:
     """Render templates.
 
@@ -77,11 +73,9 @@ def render_templates(
         synchronize_installation_guide: Whether to synchronize the installation guide.
         synchronize_issue_templates: Whether to synchronize the issue templates.
         synchronize_pull_request_template: Whether to synchronize the pull request template.
-        synchronize_release_drafter_template: Whether to synchronize the release drafter template.
         synchronize_renovate_config: Whether to synchronize the renovate configuration.
         synchronize_security_policy: Whether to synchronize the security policy.
         synchronize_support_resources: Whether to synchronize the support resources.
-        release_drafter_categories: The categories for the release drafter.
 
     Raises:
         ValueError: If the arguments are incompatible with each other or if the project type is not supported.
@@ -94,10 +88,6 @@ def render_templates(
         raise ValueError(msg)
 
     is_other = project_type == "other"
-
-    if not release_drafter_categories:
-        release_drafter_categories = Path(DEFAULTS_DIR / "release_drafter_categories.json").read_text(encoding="utf-8")
-    release_drafter_categories_dict = json.loads(release_drafter_categories)
 
     template_containers = [
         TemplateContainer(
@@ -208,17 +198,6 @@ def render_templates(
                 "has_changelog_and_upgrade_guide": has_changelog_and_upgrade_guide,
                 "organization": organization,
                 "repository": repository,
-            },
-        ),
-        TemplateContainer(
-            template_name="release-drafter.yml.in",
-            file_name="release-drafter.yml",
-            output_dir=Path(".github"),
-            active=synchronize_release_drafter_template,
-            arguments={
-                "name": name,
-                "release_drafter_categories": release_drafter_categories_dict,
-                "has_changelog_and_upgrade_guide": has_changelog_and_upgrade_guide,
             },
         ),
         TemplateContainer(

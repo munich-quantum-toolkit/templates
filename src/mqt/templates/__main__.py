@@ -113,12 +113,6 @@ def main() -> None:
         help="Whether to synchronize the pull-request template",
     )
     parser.add_argument(
-        "--synchronize_release_drafter_template",
-        default=True,
-        type=_convert_to_bool,
-        help="Whether to synchronize the Release Drafter template",
-    )
-    parser.add_argument(
         "--synchronize_renovate_config",
         default=True,
         type=_convert_to_bool,
@@ -135,12 +129,6 @@ def main() -> None:
         default=True,
         type=_convert_to_bool,
         help="Whether to synchronize the support resources",
-    )
-    parser.add_argument(
-        "--release_drafter_categories",
-        type=str,
-        default="",
-        help="Release Drafter categories as a JSON string. If empty, a reasonable default will be used",
     )
     args = parser.parse_args()
 
@@ -159,11 +147,9 @@ def main() -> None:
         synchronize_installation_guide=args.synchronize_installation_guide,
         synchronize_issue_templates=args.synchronize_issue_templates,
         synchronize_pull_request_template=args.synchronize_pull_request_template,
-        synchronize_release_drafter_template=args.synchronize_release_drafter_template,
         synchronize_renovate_config=args.synchronize_renovate_config,
         synchronize_security_policy=args.synchronize_security_policy,
         synchronize_support_resources=args.synchronize_support_resources,
-        release_drafter_categories=args.release_drafter_categories,
     )
 
 

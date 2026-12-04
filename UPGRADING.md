@@ -6,6 +6,12 @@ of changes, including minor and patch releases, please refer to the
 
 ## [Unreleased]
 
+This release drops support for synchronizing the Release Drafter configuration.
+Remove the `synchronize-release-drafter-template` and
+`release-drafter-categories` inputs from your templating workflow. After
+switching to the new release workflow, delete `.github/release-drafter.yml` and
+the workflow that runs Release Drafter.
+
 ## [1.7.0]
 
 This release adds an optional `package` input to the templating action. Set it

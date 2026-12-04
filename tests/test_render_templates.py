@@ -72,11 +72,9 @@ def test_non_other(
         synchronize_installation_guide=True,
         synchronize_issue_templates=True,
         synchronize_pull_request_template=True,
-        synchronize_release_drafter_template=True,
         synchronize_renovate_config=True,
         synchronize_security_policy=True,
         synchronize_support_resources=True,
-        release_drafter_categories="",
     )
 
     files = [
@@ -84,7 +82,6 @@ def test_non_other(
         temp_dir / ".github" / "ISSUE_TEMPLATE" / "bug-report.yml",
         temp_dir / ".github" / "ISSUE_TEMPLATE" / "feature-request.yml",
         temp_dir / ".github" / "pull_request_template.md",
-        temp_dir / ".github" / "release-drafter.yml",
         temp_dir / ".github" / "renovate.json5",
         temp_dir / ".github" / "SECURITY.md",
         temp_dir / ".github" / "SUPPORT.md",
@@ -118,18 +115,15 @@ def test_other(temp_dir: Path) -> None:
         synchronize_installation_guide=False,
         synchronize_issue_templates=True,
         synchronize_pull_request_template=True,
-        synchronize_release_drafter_template=True,
         synchronize_renovate_config=True,
         synchronize_security_policy=True,
         synchronize_support_resources=True,
-        release_drafter_categories="",
     )
 
     files = [
         temp_dir / ".github" / "ISSUE_TEMPLATE" / "bug-report.yml",
         temp_dir / ".github" / "ISSUE_TEMPLATE" / "feature-request.yml",
         temp_dir / ".github" / "pull_request_template.md",
-        temp_dir / ".github" / "release-drafter.yml",
         temp_dir / ".github" / "renovate.json5",
         temp_dir / ".github" / "SECURITY.md",
         temp_dir / ".github" / "SUPPORT.md",

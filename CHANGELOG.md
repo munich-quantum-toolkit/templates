@@ -12,7 +12,14 @@ releases may include breaking changes.
 
 ### Changed
 
+- 📝 Document the new release workflow in the contribution guide ([#538])
+  ([**@denialhaag**])
 - 📝 Use installed distribution metadata in the installation example ([#535])
+  ([**@denialhaag**])
+
+### Removed
+
+- 🔥 Drop support for synchronizing the Release Drafter configuration ([#538])
   ([**@denialhaag**])
 
 ## [1.7.1] - 2026-12-01
@@ -449,6 +456,7 @@ _If you are upgrading: please see [`UPGRADING.md`](UPGRADING.md#110)._
 
 <!-- PR links (sorted by PR number in descending order) -->
 
+[#538]: https://github.com/munich-quantum-toolkit/templates/pull/538
 [#535]: https://github.com/munich-quantum-toolkit/templates/pull/535
 [#531]: https://github.com/munich-quantum-toolkit/templates/pull/531
 [#525]: https://github.com/munich-quantum-toolkit/templates/pull/525
