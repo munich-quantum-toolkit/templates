@@ -132,7 +132,7 @@ wheels = [
 
 [[package]]
 name = "mqt-templates"
-version = "1.8.0"
+version = "1.8.1.dev0"
 source = { editable = "." }
 dependencies = [
     { name = "jinja2" },

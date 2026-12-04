@@ -13,7 +13,7 @@ requires = [ "uv-build>=0.13,<0.14" ]
 
 [project]
 name = "mqt-templates"
-version = "1.8.0"
+version = "1.8.1.dev0"
 import-names = [ "mqt.templates" ]
 import-namespaces = [ "mqt" ]
 description = "A collection of templates and a GitHub action to synchronize them"
