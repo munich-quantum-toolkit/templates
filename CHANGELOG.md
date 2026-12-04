@@ -10,6 +10,10 @@ releases may include breaking changes.
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-04
+
+_If you are upgrading: please see [`UPGRADING.md`](UPGRADING.md#180)._
+
 ### Changed
 
 - 📝 Document the new release workflow in the contribution guide ([#538])
@@ -421,7 +425,8 @@ _If you are upgrading: please see [`UPGRADING.md`](UPGRADING.md#110)._
 
 <!-- Version links -->
 
-[unreleased]: https://github.com/munich-quantum-toolkit/templates/compare/v1.7.1...HEAD
+[unreleased]: https://github.com/munich-quantum-toolkit/templates/compare/v1.8.0...HEAD
+[1.8.0]: https://github.com/munich-quantum-toolkit/templates/releases/tag/v1.8.0
 [1.7.1]: https://github.com/munich-quantum-toolkit/templates/releases/tag/v1.7.1
 [1.7.0]: https://github.com/munich-quantum-toolkit/templates/releases/tag/v1.7.0
 [1.6.0]: https://github.com/munich-quantum-toolkit/templates/releases/tag/v1.6.0
