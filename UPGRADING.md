@@ -6,6 +6,8 @@ of changes, including minor and patch releases, please refer to the
 
 ## [Unreleased]
 
+## [1.8.0]
+
 This release drops support for synchronizing the Release Drafter configuration.
 Remove the `synchronize-release-drafter-template` and
 `release-drafter-categories` inputs from your templating workflow. After
@@ -188,7 +190,8 @@ jobs:
 
 <!-- Version links -->
 
-[unreleased]: https://github.com/munich-quantum-toolkit/templates/compare/v1.7.0...HEAD
+[unreleased]: https://github.com/munich-quantum-toolkit/templates/compare/v1.8.0...HEAD
+[1.8.0]: https://github.com/munich-quantum-toolkit/templates/compare/v1.7.1...v1.8.0
 [1.7.0]: https://github.com/munich-quantum-toolkit/templates/compare/v1.6.0...v1.7.0
 [1.6.0]: https://github.com/munich-quantum-toolkit/templates/compare/v1.5.3...v1.6.0
 [1.5.1]: https://github.com/munich-quantum-toolkit/templates/compare/v1.5.0...v1.5.1
