@@ -18,8 +18,8 @@ _If you are upgrading: please see [`UPGRADING.md`](UPGRADING.md#180)._
 
 - 📝 Document the new release workflow in the contribution guide ([#538])
   ([**@denialhaag**])
-- 📝 Use installed distribution metadata in the installation example ([#535])
-  ([**@denialhaag**])
+- 📝 Update the installation guide to use `importlib.metadata` to verify
+  successful package installation ([#535]) ([**@denialhaag**])
 
 ### Removed
 
