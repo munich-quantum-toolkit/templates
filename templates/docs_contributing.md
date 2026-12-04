@@ -721,17 +721,14 @@ that context helps users.
 
 Open a release PR that sets the project version in {code}`pyproject.toml` to the
 stable release number ({code}`X.Y.Z`).
-
 {%- if project_type == "c++-python" %}
-
-Set the project version in the top-level {code}`CMakeLists.txt` to the same
-version and clear the prerelease suffix.
-
+Use the same version in the top-level {code}`CMakeLists.txt` and clear the
+prerelease suffix.
 {%- endif %}
 
 {%- if has_changelog_and_upgrade_guide %}
 
-Update the changelog and upgrade guide in the release PR.
+In addition, update the changelog and upgrade guide.
 
 - Add a section for the new version to each file and date the changelog entry.
 - Update the version links in both files and check the PR and author links.
@@ -743,12 +740,12 @@ Update the changelog and upgrade guide in the release PR.
 
 {%- endif %}
 
-After merging the PR into {code}`main`, open the repository's CD workflow in
+After merging the PR, open the repository's CD workflow in
 [GitHub Actions](https://github.com/{{organization}}/{{repository}}/actions).
 Select **Run workflow**, choose {code}`main`, and enter the same version without
 the {code}`v` prefix. The workflow checks that the versions match, builds the
 package, creates the {code}`vX.Y.Z` tag, publishes the GitHub release, and
-uploads the packages to PyPI.
+uploads the package to PyPI.
 
 <!-- Links -->
 
