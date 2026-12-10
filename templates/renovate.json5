@@ -63,6 +63,7 @@
     },
     {
       matchManagers: ["pep621", "pep723", "pip_requirements"],
+      separateMinorPatch: true,
       addLabels: ["python"],
       commitMessagePrefix: "⬆\uFE0F\uD83D\uDC0D",
     },
@@ -75,6 +76,12 @@
       description: "Use individual PRs unless a rule below groups the updates",
       matchPackageNames: ["*"],
       groupName: null,
+    },
+    {
+      matchManagers: ["pep621", "pep723", "pip_requirements"],
+      matchUpdateTypes: ["patch"],
+      groupName: "Python dependencies",
+      automerge: true,
     },
     {
       matchManagers: ["pre-commit"],

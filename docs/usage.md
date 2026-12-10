@@ -21,8 +21,8 @@ For other dependencies, non-major pre-commit updates share one auto-merge PR,
 and non-major GitHub Actions updates share another. Each major update opens an
 individual PR for review.
 
-Renovate opens individual PRs for PyPI package version updates in
-`pyproject.toml`, requirements files, and PEP 723 scripts. These PRs require
+Python patch updates across `pyproject.toml`, requirements files, and PEP 723
+scripts share one auto-merge PR. Minor and major updates get individual PRs for
 review.
 
 The synchronized `.github/renovate.json5` includes the
