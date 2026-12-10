@@ -14,6 +14,17 @@ maintains locally.
 
 ## Configure Renovate
 
+Patch updates to `munich-quantum-toolkit` repositories share one auto-merge PR.
+Other updates to those repositories get individual PRs for review.
+
+For other dependencies, non-major pre-commit updates share one auto-merge PR,
+and non-major GitHub Actions updates share another. Each major update opens an
+individual PR for review.
+
+Renovate opens individual PRs for PyPI package version updates in
+`pyproject.toml`, requirements files, and PEP 723 scripts. These PRs require
+review.
+
 The synchronized `.github/renovate.json5` includes the
 [CMake preset](../renovate/cmake.json). Annotate release pins in
 `cmake/ExternalDependencies.cmake`:
@@ -31,5 +42,5 @@ For commit pins, Renovate updates the tag and SHA together. Release versions can
 include a `v` prefix; strip it in CMake when passing the version to
 `find_package()`. Remove the annotation to keep a development commit pinned.
 
-CMake updates open individual PRs for review. Archive checksums need manual
-updates.
+CMake updates for third-party dependencies open individual PRs for review.
+Archive checksums need manual updates.

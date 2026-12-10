@@ -36,57 +36,6 @@
   schedule: ["* * * * 0,6"],
   packageRules: [
     {
-      matchManagers: ["cargo"],
-      addLabels: ["rust"],
-      commitMessagePrefix: "⬆\uFE0F\uD83E\uDD80",
-    },
-    {
-      matchManagers: ["github-actions"],
-      addLabels: ["github-actions"],
-      commitMessagePrefix: "⬆\uFE0F\uD83D\uDC68\u200D\uD83D\uDCBB",
-    },
-    {
-      matchManagers: ["npm"],
-      addLabels: ["javascript"],
-      commitMessagePrefix: "⬆\uFE0F\uD83D\uDCDC",
-    },
-    {
-      matchManagers: ["pep621", "pep723", "pip_requirements"],
-      addLabels: ["python"],
-      commitMessagePrefix: "⬆\uFE0F\uD83D\uDC0D",
-    },
-    {
-      matchManagers: ["pre-commit"],
-      addLabels: ["pre-commit"],
-      commitMessagePrefix: "⬆\uFE0F\uD83E\uDE9D",
-      versioning: "pep440",
-    },
-    {
-      matchUpdateTypes: ["lockFileMaintenance"],
-      commitMessagePrefix: "⬆\uFE0F\uD83D\uDD12\uFE0F",
-    },
-    {
-      description: "Group and auto-merge patch updates outside 0.0.x",
-      groupName: "patch updates",
-      matchUpdateTypes: ["patch"],
-      matchCurrentVersion: "!/^[vV]?0[.]0/",
-      commitMessagePrefix: "⬆\uFE0F\uD83E\uDE79",
-      automerge: true,
-    },
-    {
-      description: "Group and auto-merge minor updates of stable dependencies",
-      groupName: "minor stable updates",
-      matchUpdateTypes: ["minor"],
-      matchCurrentVersion: "!/^[vV]?0[.]/",
-      matchPackageNames: [
-        "!munich-quantum-toolkit/*",
-        "!munich-quantum-software/*",
-        "!nanobind",
-      ],
-      commitMessagePrefix: "⬆\uFE0F\uD83E\uDE79",
-      automerge: true,
-    },
-    {
       description: "Disable minimum release age checks for our own GitHub actions",
       matchManagers: ["github-actions"],
       matchPackageNames: [
@@ -101,10 +50,70 @@
       matchPackageNames: ["mqt*"],
       minimumReleaseAge: null,
     },
+
+    {
+      matchManagers: ["cargo"],
+      addLabels: ["rust"],
+      commitMessagePrefix: "⬆\uFE0F\uD83E\uDD80",
+    },
+    {
+      matchManagers: ["npm"],
+      addLabels: ["javascript"],
+      commitMessagePrefix: "⬆\uFE0F\uD83D\uDCDC",
+    },
+    {
+      matchManagers: ["pep621", "pep723", "pip_requirements"],
+      addLabels: ["python"],
+      commitMessagePrefix: "⬆\uFE0F\uD83D\uDC0D",
+    },
+    {
+      matchUpdateTypes: ["lockFileMaintenance"],
+      commitMessagePrefix: "⬆\uFE0F\uD83D\uDD12\uFE0F",
+    },
+
+    {
+      description: "Use individual PRs unless a rule below groups the updates",
+      matchPackageNames: ["*"],
+      groupName: null,
+    },
+    {
+      matchManagers: ["pre-commit"],
+      groupName: "pre-commit hooks",
+      automerge: true,
+      addLabels: ["pre-commit"],
+      commitMessagePrefix: "⬆\uFE0F\uD83E\uDE9D",
+      versioning: "pep440",
+    },
+    {
+      matchManagers: ["github-actions"],
+      groupName: "GitHub Actions",
+      automerge: true,
+      addLabels: ["github-actions"],
+      commitMessagePrefix: "⬆\uFE0F\uD83D\uDC68\u200D\uD83D\uDCBB",
+    },
     {
       description: "Review FetchContent updates individually",
       matchManagers: ["custom.regex"],
       matchFileNames: ["cmake/ExternalDependencies.cmake"],
+      automerge: false,
+    },
+
+    {
+      matchPackageNames: ["munich-quantum-toolkit/**"],
+      groupName: null,
+      separateMinorPatch: true,
+      automerge: false,
+    },
+    {
+      matchPackageNames: ["munich-quantum-toolkit/**"],
+      matchUpdateTypes: ["patch"],
+      groupName: "MQT dependencies",
+      automerge: true,
+    },
+
+    {
+      description: "Review major updates individually",
+      matchUpdateTypes: ["major"],
       groupName: null,
       automerge: false,
     },
