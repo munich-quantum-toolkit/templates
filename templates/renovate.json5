@@ -49,7 +49,6 @@
     },
     // CMake FetchContent
     {
-      description: "Review FetchContent updates individually",
       matchManagers: ["custom.regex"],
       matchFileNames: ["cmake/ExternalDependencies.cmake"],
       automerge: false,
@@ -57,13 +56,13 @@
     // GitHub Actions
     {
       matchManagers: ["github-actions"],
-      groupName: "GitHub Actions",
+      groupName: "external actions and workflows",
       automerge: true,
       addLabels: ["github-actions"],
       commitMessagePrefix: "⬆\uFE0F\uD83D\uDC68\u200D\uD83D\uDCBB",
     },
     {
-      description: "Disable minimum release age checks for our own GitHub actions and workflows",
+      description: "Disable minimum release age checks for internal actions and workflows",
       matchManagers: ["github-actions"],
       matchPackageNames: [
         "munich-quantum-toolkit/*",
@@ -73,16 +72,22 @@
     },
     {
       matchManagers: ["github-actions"],
-      matchPackageNames: ["munich-quantum-toolkit/**"],
+      matchPackageNames: [
+        "munich-quantum-toolkit/**",
+        "munich-quantum-software/*",
+      ],
       groupName: null,
       separateMinorPatch: true,
       automerge: false,
     },
     {
       matchManagers: ["github-actions"],
-      matchPackageNames: ["munich-quantum-toolkit/**"],
+      matchPackageNames: [
+        "munich-quantum-toolkit/**",
+        "munich-quantum-software/*",
+      ],
       matchUpdateTypes: ["patch"],
-      groupName: "MQT dependencies",
+      groupName: "internal actions and workflows",
       automerge: true,
     },
     // npm
@@ -99,7 +104,7 @@
       commitMessagePrefix: "⬆\uFE0F\uD83D\uDC0D",
     },
     {
-      description: "Disable minimum release age checks for our own Python packages",
+      description: "Disable minimum release age checks for internal Python packages",
       matchDatasources: ["pypi"],
       matchPackageNames: ["mqt*"],
       minimumReleaseAge: null,

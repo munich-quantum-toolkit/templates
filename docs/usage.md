@@ -19,11 +19,12 @@ maintains locally.
 Renovate opens one auto-merge PR for each of the following groups.
 
 - Non-major updates to pre-commit hooks
-- Non-major updates to GitHub actions and workflows outside
-  `munich-quantum-toolkit`
-- Patch updates to GitHub actions and workflows from `munich-quantum-toolkit`
-- Python patch updates in `pyproject.toml`, requirements files, and PEP 723
-  scripts
+- Non-major updates to external actions and workflows
+- Patch updates to internal actions and workflows
+- Patch updates in `pyproject.toml`, requirements files, and PEP 723 scripts
+
+Internal actions and workflows come from `munich-quantum-toolkit` or
+`munich-quantum-software`.
 
 Renovate opens individual PRs for all other version updates, including major
 updates. These PRs require review.
