@@ -10,6 +10,11 @@ releases may include breaking changes.
 
 ## [Unreleased]
 
+### Changed
+
+- 🔧 Adjust Renovate's grouping and auto-merge rules ([#548])
+  ([**@denialhaag**])
+
 ## [1.8.0] - 2026-12-04
 
 _If you are upgrading: please see [`UPGRADING.md`](UPGRADING.md#180)._
@@ -461,6 +466,7 @@ _If you are upgrading: please see [`UPGRADING.md`](UPGRADING.md#110)._
 
 <!-- PR links (sorted by PR number in descending order) -->
 
+[#548]: https://github.com/munich-quantum-toolkit/templates/pull/548
 [#538]: https://github.com/munich-quantum-toolkit/templates/pull/538
 [#535]: https://github.com/munich-quantum-toolkit/templates/pull/535
 [#531]: https://github.com/munich-quantum-toolkit/templates/pull/531
