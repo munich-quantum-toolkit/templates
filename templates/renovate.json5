@@ -32,65 +32,29 @@
     automerge: true,
   },
   labels: ["dependencies"],
-  // Saturday and Sunday (UTC).
+  // Saturday and Sunday (UTC)
   schedule: ["* * * * 0,6"],
   packageRules: [
-    {
-      description: "Disable minimum release age checks for our own GitHub actions",
-      matchManagers: ["github-actions"],
-      matchPackageNames: [
-        "munich-quantum-toolkit/*",
-        "munich-quantum-software/*",
-      ],
-      minimumReleaseAge: null,
-    },
-    {
-      description: "Disable minimum release age checks for our own Python packages",
-      matchDatasources: ["pypi"],
-      matchPackageNames: ["mqt*"],
-      minimumReleaseAge: null,
-    },
-
-    {
-      matchManagers: ["cargo"],
-      addLabels: ["rust"],
-      commitMessagePrefix: "⬆\uFE0F\uD83E\uDD80",
-    },
-    {
-      matchManagers: ["npm"],
-      addLabels: ["javascript"],
-      commitMessagePrefix: "⬆\uFE0F\uD83D\uDCDC",
-    },
-    {
-      matchManagers: ["pep621", "pep723", "pip_requirements"],
-      separateMinorPatch: true,
-      addLabels: ["python"],
-      commitMessagePrefix: "⬆\uFE0F\uD83D\uDC0D",
-    },
-    {
-      matchUpdateTypes: ["lockFileMaintenance"],
-      commitMessagePrefix: "⬆\uFE0F\uD83D\uDD12\uFE0F",
-    },
-
+    // General rules
     {
       description: "Use individual PRs unless a rule below groups the updates",
       matchPackageNames: ["*"],
       groupName: null,
     },
+    // Cargo
     {
-      matchManagers: ["pep621", "pep723", "pip_requirements"],
-      matchUpdateTypes: ["patch"],
-      groupName: "Python dependencies",
-      automerge: true,
+      matchManagers: ["cargo"],
+      addLabels: ["rust"],
+      commitMessagePrefix: "⬆\uFE0F\uD83E\uDD80",
     },
+    // CMake FetchContent
     {
-      matchManagers: ["pre-commit"],
-      groupName: "pre-commit hooks",
-      automerge: true,
-      addLabels: ["pre-commit"],
-      commitMessagePrefix: "⬆\uFE0F\uD83E\uDE9D",
-      versioning: "pep440",
+      description: "Review FetchContent updates individually",
+      matchManagers: ["custom.regex"],
+      matchFileNames: ["cmake/ExternalDependencies.cmake"],
+      automerge: false,
     },
+    // GitHub Actions
     {
       matchManagers: ["github-actions"],
       groupName: "GitHub Actions",
@@ -99,25 +63,67 @@
       commitMessagePrefix: "⬆\uFE0F\uD83D\uDC68\u200D\uD83D\uDCBB",
     },
     {
-      description: "Review FetchContent updates individually",
-      matchManagers: ["custom.regex"],
-      matchFileNames: ["cmake/ExternalDependencies.cmake"],
-      automerge: false,
+      description: "Disable minimum release age checks for our own GitHub actions and workflows",
+      matchManagers: ["github-actions"],
+      matchPackageNames: [
+        "munich-quantum-toolkit/*",
+        "munich-quantum-software/*",
+      ],
+      minimumReleaseAge: null,
     },
-
     {
+      matchManagers: ["github-actions"],
       matchPackageNames: ["munich-quantum-toolkit/**"],
       groupName: null,
       separateMinorPatch: true,
       automerge: false,
     },
     {
+      matchManagers: ["github-actions"],
       matchPackageNames: ["munich-quantum-toolkit/**"],
       matchUpdateTypes: ["patch"],
       groupName: "MQT dependencies",
       automerge: true,
     },
-
+    // npm
+    {
+      matchManagers: ["npm"],
+      addLabels: ["javascript"],
+      commitMessagePrefix: "⬆\uFE0F\uD83D\uDCDC",
+    },
+    // Python
+    {
+      matchManagers: ["pep621", "pep723", "pip_requirements"],
+      separateMinorPatch: true,
+      addLabels: ["python"],
+      commitMessagePrefix: "⬆\uFE0F\uD83D\uDC0D",
+    },
+    {
+      description: "Disable minimum release age checks for our own Python packages",
+      matchDatasources: ["pypi"],
+      matchPackageNames: ["mqt*"],
+      minimumReleaseAge: null,
+    },
+    {
+      matchManagers: ["pep621", "pep723", "pip_requirements"],
+      matchUpdateTypes: ["patch"],
+      groupName: "Python dependencies",
+      automerge: true,
+    },
+    // pre-commit
+    {
+      matchManagers: ["pre-commit"],
+      groupName: "pre-commit hooks",
+      automerge: true,
+      addLabels: ["pre-commit"],
+      commitMessagePrefix: "⬆\uFE0F\uD83E\uDE9D",
+      versioning: "pep440",
+    },
+    // General overrides
+    {
+      matchUpdateTypes: ["lockFileMaintenance"],
+      commitMessagePrefix: "⬆\uFE0F\uD83D\uDD12\uFE0F",
+    },
     {
       description: "Review major updates individually",
       matchUpdateTypes: ["major"],
