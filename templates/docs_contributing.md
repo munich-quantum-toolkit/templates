@@ -758,7 +758,7 @@ uploads the package to PyPI.
 [ruff]: <https://docs.astral.sh/ruff/>
 [ty]: <https://docs.astral.sh/ty/>
 [issues]: <https://github.com/{{organization}}/{{repository}}/issues>
-{%- if has_changelog_and_upgrade_guide %}
+{% if has_changelog_and_upgrade_guide -%}
 [Keep a Changelog]: <https://keepachangelog.com/en/1.1.0/>
 [Common Changelog]: <https://common-changelog.org>
 [Semantic Versioning]: <https://semver.org/spec/v2.0.0.html>
