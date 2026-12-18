@@ -10,6 +10,8 @@ releases may include breaking changes.
 
 ## [Unreleased]
 
+## [1.8.1] - 2026-12-18
+
 ### Changed
 
 - 🔧 Adjust Renovate's grouping and auto-merge rules ([#548])
@@ -430,7 +432,8 @@ _If you are upgrading: please see [`UPGRADING.md`](UPGRADING.md#110)._
 
 <!-- Version links -->
 
-[unreleased]: https://github.com/munich-quantum-toolkit/templates/compare/v1.8.0...HEAD
+[unreleased]: https://github.com/munich-quantum-toolkit/templates/compare/v1.8.1...HEAD
+[1.8.1]: https://github.com/munich-quantum-toolkit/templates/releases/tag/v1.8.1
 [1.8.0]: https://github.com/munich-quantum-toolkit/templates/releases/tag/v1.8.0
 [1.7.1]: https://github.com/munich-quantum-toolkit/templates/releases/tag/v1.7.1
 [1.7.0]: https://github.com/munich-quantum-toolkit/templates/releases/tag/v1.7.0
