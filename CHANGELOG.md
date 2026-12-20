@@ -10,6 +10,11 @@ releases may include breaking changes.
 
 ## [Unreleased]
 
+### Changed
+
+- 🔧 Add gitmojis to Renovate's CMake dependency updates ([#562])
+  ([**@denialhaag**])
+
 ## [1.8.1] - 2026-12-18
 
 ### Changed
@@ -469,6 +474,7 @@ _If you are upgrading: please see [`UPGRADING.md`](UPGRADING.md#110)._
 
 <!-- PR links (sorted by PR number in descending order) -->
 
+[#562]: https://github.com/munich-quantum-toolkit/templates/pull/562
 [#548]: https://github.com/munich-quantum-toolkit/templates/pull/548
 [#538]: https://github.com/munich-quantum-toolkit/templates/pull/538
 [#535]: https://github.com/munich-quantum-toolkit/templates/pull/535
