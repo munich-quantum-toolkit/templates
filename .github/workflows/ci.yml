@@ -17,9 +17,13 @@ permissions: {}
 jobs:
   change-detection:
     name: 🔍 Change
-    uses: munich-quantum-toolkit/workflows/.github/workflows/reusable-change-detection.yml@ffe0f2765a034310f50e3e17715e744daf9789b1 # v3.0.0
+    uses: munich-quantum-toolkit/workflows/.github/workflows/reusable-change-detection.yml@e83939ee416074b48eccb2022767de812c701465 # v3.1.1
     with:
-      additional-python-files: '["templates/**"]'
+      extend-default-filters: |
+        {
+          "python-tests": ["templates/**"],
+          "python-linter": ["templates/**"]
+        }
     permissions:
       pull-requests: read # List changed files, including both paths of a rename
 
@@ -47,10 +51,8 @@ jobs:
     name: 🐍 Lint
     needs: change-detection
     if: fromJSON(needs.change-detection.outputs.run-python-linter)
-    uses: munich-quantum-toolkit/workflows/.github/workflows/reusable-python-linter.yml@ffe0f2765a034310f50e3e17715e744daf9789b1 # v3.0.0
+    uses: munich-quantum-toolkit/workflows/.github/workflows/reusable-python-linter.yml@e83939ee416074b48eccb2022767de812c701465 # v3.1.1
     with:
-      enable-ty: true
-      enable-mypy: false
       use-sccache-gha: false
     permissions:
       contents: read

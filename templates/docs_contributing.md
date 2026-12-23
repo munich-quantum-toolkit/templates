@@ -745,7 +745,8 @@ After merging the PR, open the repository's CD workflow in
 Select **Run workflow**, choose {code}`main`, and enter the same version without
 the {code}`v` prefix. The workflow checks that the versions match, builds the
 package, creates the {code}`vX.Y.Z` tag, publishes the GitHub release, and
-uploads the package to PyPI.
+uploads the package to PyPI. If the workflow opens a PR for the next development
+version after publication, review and merge it.
 
 <!-- Links -->
 
