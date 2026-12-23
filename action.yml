@@ -130,7 +130,6 @@ runs:
       name: Create pull request
       uses: munich-quantum-toolkit/workflows/.github/actions/create-pull-request@e83939ee416074b48eccb2022767de812c701465 # v3.1.1
       env:
-        # Capture the Templates ref before the nested action sets its own ref.
         MQT_TEMPLATES_REF: ${{ github.action_ref }}
       with:
         token: ${{ inputs.token }}
@@ -139,6 +138,6 @@ runs:
         commit-message: 📝 Update templated files
         title: 📝 Update templated files
         body: |-
-          This pull request updates the files in this repository with the latest changes from the MQT Templates repository.
-          For details on the respective changes, see the [changelog](https://github.com/munich-quantum-toolkit/templates/blob/main/CHANGELOG.md) as well as the [upgrade guide](https://github.com/munich-quantum-toolkit/templates/blob/main/UPGRADING.md).
+          This pull request updates templated files with the latest changes from MQT Templates.
+          For details, see its [changelog](https://github.com/munich-quantum-toolkit/templates/blob/main/CHANGELOG.md) and [upgrade guide](https://github.com/munich-quantum-toolkit/templates/blob/main/UPGRADING.md).
         label: documentation
