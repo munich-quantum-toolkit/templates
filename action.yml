@@ -128,7 +128,7 @@ runs:
       run: git --no-pager diff
     - if: ${{ github.ref == format('refs/heads/{0}', inputs.base-branch) }}
       name: Create pull request
-      uses: munich-quantum-toolkit/workflows/.github/actions/create-pull-request@e83939ee416074b48eccb2022767de812c701465 # v3.1.1
+      uses: munich-quantum-toolkit/workflows/.github/actions/create-pull-request@13350d1839a72acdcc87c1b12a9239faf5899b5d # v3.1.2
       env:
         MQT_TEMPLATES_REF: ${{ github.action_ref }}
       with:

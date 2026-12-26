@@ -17,7 +17,7 @@ permissions: {}
 jobs:
   change-detection:
     name: 🔍 Change
-    uses: munich-quantum-toolkit/workflows/.github/workflows/reusable-change-detection.yml@e83939ee416074b48eccb2022767de812c701465 # v3.1.1
+    uses: munich-quantum-toolkit/workflows/.github/workflows/reusable-change-detection.yml@13350d1839a72acdcc87c1b12a9239faf5899b5d # v3.1.2
     with:
       extend-default-filters: |
         {
@@ -51,7 +51,7 @@ jobs:
     name: 🐍 Lint
     needs: change-detection
     if: fromJSON(needs.change-detection.outputs.run-python-linter)
-    uses: munich-quantum-toolkit/workflows/.github/workflows/reusable-python-linter.yml@e83939ee416074b48eccb2022767de812c701465 # v3.1.1
+    uses: munich-quantum-toolkit/workflows/.github/workflows/reusable-python-linter.yml@13350d1839a72acdcc87c1b12a9239faf5899b5d # v3.1.2
     with:
       use-sccache-gha: false
     permissions:
