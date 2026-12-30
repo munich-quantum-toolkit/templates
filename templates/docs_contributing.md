@@ -442,7 +442,7 @@ We recommend [Nox][nox] for development. Nox runs the tasks defined in
 {code}`noxfile.py`. For setup instructions, see the
 {ref}`installation guide for developers <development-setup>`.
 
-The project provides the following Nox sessions.
+The project provides the following Nox sessions:
 
 - {code}`tests` to run the Python tests
 - {code}`minimums` to run the Python tests with the minimum dependencies
