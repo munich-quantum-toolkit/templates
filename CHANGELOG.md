@@ -17,7 +17,7 @@ releases may include breaking changes.
 
 ### Fixed
 
-- 🐛 Preserve the link to the `uv` tip in Markdown installation guides ([#571])
+- 🐛 Preserve the link to the uv tip in Markdown installation guides ([#571])
   ([**@simon1hofmann**])
 
 ## [1.8.1] - 2026-12-18
