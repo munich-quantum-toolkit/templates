@@ -12,6 +12,8 @@ releases may include breaking changes.
 
 ### Changed
 
+- 📝 Show how to create and activate a virtual environment in the Python
+  installation guides ([#572]) ([**@simon1hofmann**])
 - 📝 Standardize tool names in the generated documentation and agent
   instructions ([#573]) ([**@simon1hofmann**])
 - 🔧 Add gitmojis to Renovate's CMake dependency updates ([#562])
@@ -482,6 +484,7 @@ _If you are upgrading: please see [`UPGRADING.md`](UPGRADING.md#110)._
 <!-- PR links (sorted by PR number in descending order) -->
 
 [#573]: https://github.com/munich-quantum-toolkit/templates/pull/573
+[#572]: https://github.com/munich-quantum-toolkit/templates/pull/572
 [#571]: https://github.com/munich-quantum-toolkit/templates/pull/571
 [#562]: https://github.com/munich-quantum-toolkit/templates/pull/562
 [#548]: https://github.com/munich-quantum-toolkit/templates/pull/548
