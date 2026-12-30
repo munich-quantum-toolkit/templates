@@ -26,7 +26,7 @@ We recommend [uv][uv], a Python package and project manager from
 [Astral](https://astral.sh/), the creators of [Ruff][ruff]. You can use uv to
 install Python, manage virtual environments and install packages.
 
-If you do not have uv, run the installer for your platform.
+If you do not have uv, run the installer for your platform:
 
 ::::{tab-set}
 :sync-group: platform
@@ -60,36 +60,14 @@ See the [uv documentation][uv] for more information.
 ## Set Up a Virtual Environment
 
 If you already have an active virtual environment, skip to
-{ref}`install-package`. Otherwise, create a virtual environment in your project
-directory.
+{ref}`install-package`. Otherwise, create and activate a virtual environment in
+your project directory:
 
-::::{tab-set}
+::::::{tab-set}
 :sync-group: installer
 
-:::{tab-item} uv _(recommended)_
+:::::{tab-item} uv _(recommended)_
 :sync: uv
-
-```sh
-uv venv
-```
-
-:::
-
-:::{tab-item} {code}`pip`
-:sync: pip
-
-If your system does not recognize {code}`python`, use {code}`python3` on Linux
-or macOS, or {code}`py` on Windows.
-
-```sh
-python -m venv .venv
-```
-
-:::
-
-::::
-
-Activate the environment in each new terminal.
 
 ::::{tab-set}
 :sync-group: platform
@@ -98,6 +76,7 @@ Activate the environment in each new terminal.
 :sync: unix
 
 ```bash
+uv venv
 source .venv/bin/activate
 ```
 
@@ -107,6 +86,7 @@ source .venv/bin/activate
 :sync: windows
 
 ```powershell
+uv venv
 .\.venv\Scripts\Activate.ps1
 ```
 
@@ -114,11 +94,47 @@ source .venv/bin/activate
 
 ::::
 
+:::::
+
+:::::{tab-item} {code}`pip`
+:sync: pip
+
+::::{tab-set}
+:sync-group: platform
+
+:::{tab-item} Linux and macOS
+:sync: unix
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+:::
+
+:::{tab-item} Windows (PowerShell)
+:sync: windows
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+:::
+
+::::
+
+:::::
+
+::::::
+
+In each new terminal, run only the second command to reactivate the environment.
+
 (install-package)=
 
 ## Install MQT {{name}}
 
-Run the install command in the active environment.
+Run the install command in the active environment:
 
 ::::{tab-set}
 :sync-group: installer
@@ -148,7 +164,7 @@ In most cases, no compilation is required; a platform-specific prebuilt wheel is
 downloaded and installed.
 {%- endif %}
 
-Verify the installation by printing the installed version.
+Verify the installation by printing the installed version:
 
 ```sh
 python -c "from importlib.metadata import version; print(version('mqt.{{package}}'))"
@@ -344,7 +360,7 @@ guidelines and workflows, see {doc}`contributing`.
    [{{organization}}/{{repository}}](https://github.com/{{organization}}/{{repository}})
    repository, fork the repository on GitHub (see
    <https://docs.github.com/en/get-started/quickstart/fork-a-repo>) and clone
-   your fork locally.
+   your fork locally:
 
    ```sh
    git clone git@github.com:your_name_here/{{repository}}.git mqt-{{package}}
@@ -356,7 +372,7 @@ guidelines and workflows, see {doc}`contributing`.
 
    If you have write access to the
    [{{organization}}/{{repository}}](https://github.com/{{organization}}/{{repository}})
-   repository, clone the repository locally.
+   repository, clone the repository locally:
 
    ```sh
    git clone git@github.com:{{organization}}/{{repository}}.git mqt-{{package}}
@@ -382,14 +398,14 @@ guidelines and workflows, see {doc}`contributing`.
 
 4. Install the project and its development dependencies:
 
-   If you need to install uv, follow the
-   {ref}`instructions above <uv-recommendation>`.
-
    ::::{tab-set}
    :sync-group: installer
 
    :::{tab-item} uv _(recommended)_
    :sync: uv
+
+   If you need to install uv, follow the
+   {ref}`instructions above <uv-recommendation>`. Then run:
 
    ```sh
    uv sync
@@ -402,7 +418,7 @@ guidelines and workflows, see {doc}`contributing`.
 
    {ref}`Create and activate a virtual environment <virtual-environment>` in the
    project directory using the {code}`pip` instructions. Then install the
-   project and its development dependencies.
+   project and its development dependencies:
 
    ```sh
    python -m pip install -U pip
@@ -415,14 +431,14 @@ guidelines and workflows, see {doc}`contributing`.
 
 5. Install pre-commit hooks to ensure code quality:
 
-   To run the linters and formatters manually, use [Nox][nox].
+   To run the linters and formatters manually, use [Nox][nox]:
 
    ```sh
    uvx nox -s lint
    ```
 
    We recommend running these checks on every commit. Install [prek][prek] using
-   one of the following methods.
+   one of the following methods:
 
    ::::{tab-set}
 
