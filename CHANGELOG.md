@@ -10,18 +10,22 @@ releases may include breaking changes.
 
 ## [Unreleased]
 
+## [1.8.2] - 2026-12-30
+
 ### Changed
 
 - 📝 Show how to create and activate a virtual environment in the Python
-  installation guides ([#572]) ([**@simon1hofmann**])
-- 📝 Standardize tool names in the generated documentation and agent
-  instructions ([#573]) ([**@simon1hofmann**])
+  installation guide ([#572]) ([**@simon1hofmann**])
+- 📝 Use tool names consistently across all guides ([#573])
+  ([**@simon1hofmann**])
+- 📝 Document the post-release development version bump in the contribution
+  guide ([#563]) ([**@denialhaag**])
 - 🔧 Add gitmojis to Renovate's CMake dependency updates ([#562])
   ([**@denialhaag**])
 
 ### Fixed
 
-- 🐛 Preserve the link to the uv tip in Markdown installation guides ([#571])
+- 🐛 Preserve the link to the uv tip in the Markdown installation guide ([#571])
   ([**@simon1hofmann**])
 
 ## [1.8.1] - 2026-12-18
@@ -446,7 +450,8 @@ _If you are upgrading: please see [`UPGRADING.md`](UPGRADING.md#110)._
 
 <!-- Version links -->
 
-[unreleased]: https://github.com/munich-quantum-toolkit/templates/compare/v1.8.1...HEAD
+[unreleased]: https://github.com/munich-quantum-toolkit/templates/compare/v1.8.2...HEAD
+[1.8.2]: https://github.com/munich-quantum-toolkit/templates/releases/tag/v1.8.2
 [1.8.1]: https://github.com/munich-quantum-toolkit/templates/releases/tag/v1.8.1
 [1.8.0]: https://github.com/munich-quantum-toolkit/templates/releases/tag/v1.8.0
 [1.7.1]: https://github.com/munich-quantum-toolkit/templates/releases/tag/v1.7.1
@@ -486,6 +491,7 @@ _If you are upgrading: please see [`UPGRADING.md`](UPGRADING.md#110)._
 [#573]: https://github.com/munich-quantum-toolkit/templates/pull/573
 [#572]: https://github.com/munich-quantum-toolkit/templates/pull/572
 [#571]: https://github.com/munich-quantum-toolkit/templates/pull/571
+[#563]: https://github.com/munich-quantum-toolkit/templates/pull/563
 [#562]: https://github.com/munich-quantum-toolkit/templates/pull/562
 [#548]: https://github.com/munich-quantum-toolkit/templates/pull/548
 [#538]: https://github.com/munich-quantum-toolkit/templates/pull/538
