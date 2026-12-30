@@ -19,8 +19,8 @@ major operating systems with all
 
 {%- endif %}
 
+(uv-recommendation)=
 :::::{tip}
-:name: uv-recommendation
 
 We recommend using [{code}`uv`][uv]. It is a fast Python package and project
 manager by [Astral](https://astral.sh/) (creators of [{code}`ruff`][ruff]). It
