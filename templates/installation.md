@@ -176,8 +176,8 @@ setup(
 If you want to integrate the C++ library directly into your project, you can
 either
 
-- add it as a [{code}`git` submodule][git-submodule] and build it as part of
-  your project, or
+- add it as a [Git submodule][git-submodule] and build it as part of your
+  project, or
 - install MQT {{name}} on your system and use CMake's {code}`find_package()`
   command to locate it, or
 - use CMake's [{code}`FetchContent`][FetchContent] module to combine both
@@ -219,12 +219,12 @@ FetchContent_MakeAvailable(${FETCH_PACKAGES})
 
 :::
 
-:::{tab-item} {code}`git-submodule`
+:::{tab-item} Git submodule
 
-Adding the library as a [{code}`git` submodule][git-submodule] is a simple
-approach. However, {code}`git` submodules can be cumbersome, especially when
-working with multiple branches or versions of the library. First, add the
-submodule to your project (e.g., in the {code}`external` directory):
+Adding the library as a [Git submodule][git-submodule] is a simple approach.
+However, Git submodules can be cumbersome, especially when working with multiple
+branches or versions of the library. First, add the submodule to your project
+(e.g., in the {code}`external` directory):
 
 ```console
 git submodule add https://github.com/{{organization}}/{{repository}}.git external/mqt-{{package}}

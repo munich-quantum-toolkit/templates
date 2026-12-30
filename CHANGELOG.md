@@ -12,6 +12,8 @@ releases may include breaking changes.
 
 ### Changed
 
+- 📝 Standardize tool names in the generated documentation and agent
+  instructions ([#573]) ([**@simon1hofmann**])
 - 🔧 Add gitmojis to Renovate's CMake dependency updates ([#562])
   ([**@denialhaag**])
 
@@ -479,6 +481,7 @@ _If you are upgrading: please see [`UPGRADING.md`](UPGRADING.md#110)._
 
 <!-- PR links (sorted by PR number in descending order) -->
 
+[#573]: https://github.com/munich-quantum-toolkit/templates/pull/573
 [#571]: https://github.com/munich-quantum-toolkit/templates/pull/571
 [#562]: https://github.com/munich-quantum-toolkit/templates/pull/562
 [#548]: https://github.com/munich-quantum-toolkit/templates/pull/548
