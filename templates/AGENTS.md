@@ -1,250 +1,146 @@
 <!--- This file has been generated from an external template. Please do not modify it directly. -->
 <!--- Changes should be contributed to https://github.com/munich-quantum-toolkit/templates. -->
 
-# MQT {{name}}
+# MQT {{name}} Agent Guide
+
+Follow the repository's AI usage policy in `docs/ai_usage.md`. Where available,
+consult `docs/contributing.md` for the workflow and `docs/tooling.md` for the
+toolchain. Check supported versions in the project's configuration. Existing
+code may follow older conventions.
+
+Do not edit files marked as generated from an external template. Contribute
+changes to [MQT Templates](https://github.com/munich-quantum-toolkit/templates).
+
+## Scope and design
+
+- Inspect the working tree and preserve local changes. Keep reviews and audits
+  read-only unless the user asks for changes. Complete authorized work through
+  validation. Ask only about consequential ambiguity or work outside scope. If
+  blocked, finish independent work and explain the constraint.
+- Trace a real input through the public API to the code that uses the result.
+  Check error paths and resource lifetimes. Preserve released APIs, explicit
+  commitments and deliberate limits unless authorized to change them. Check
+  which constraints come only from a mock, example or unreleased design.
+- Before adding a check, adapter or cleanup pass, try preventing the problem
+  where it first arises. Use existing language and library facilities when they
+  simplify the code. Check each consumer of shared code in isolation for
+  unnecessary dependencies.
+- After a substantial change, identify what became redundant and what still
+  accounts for most of the cost or complexity. Try the strongest simpler
+  alternative with a real caller. Continue within scope while a feasible check
+  could materially change the decision. Keep the current design when the
+  alternatives offer no clear benefit.
+
+## Implementation and tests
+
+- Fix Ruff and ty findings at the source. Keep workarounds and suppressions
+  narrow, explain why they remain necessary and remove obsolete ones. Keep
+  optional dependencies out of unrelated imports.
+- Use Google-style docstrings. Explain defaults, ownership, side effects and
+  failures that callers cannot infer from the signature.
+- Cover features and bug fixes with tests of observable behavior. If coverage is
+  missing, extend a small existing test before adding a new one. Do not add
+  tests solely for routine maintenance, formatting or documentation changes.
+- Check results independently of the implementation. Assert exact intermediate
+  steps, output representations or resource bounds only when the contract
+  requires them. Before removing tests, identify the surviving assertions that
+  catch each distinct regression.
+- Keep tests and fixtures in the owning test tree. Reserve subprocesses for
+  behavior only the CLI exposes or cases requiring isolation. Do not enable
+  optional tools in the default build solely for subprocess tests.
 
 {%- if project_type == "c++-python" %}
 
-## C++
+## C++ and Python bindings
 
-- Configure: `cmake --preset release`
-- Build: `cmake --build --preset release`
-- Test: `ctest --preset release`
-- Single test binary: `./build/release/test/path/to/binary`
-- For debug builds, replace `release` with `debug`.
-- For more presets, see `CMakePresets.json`.
+- Use C++20, direct includes and `#pragma once`. Use `///` for Doxygen and `//`
+  for implementation comments. Follow `.clang-format` and `.clang-tidy`.
+- Test native behavior once with GoogleTest in `test/`. Use `test/python/` for
+  binding conversions, lifetimes, exceptions and Python integration.
+- For native builds, run `cmake --preset release`,
+  `cmake --build --preset release` and `ctest --preset release`. Use `debug` for
+  debug builds. Check `CMakePresets.json` for other configurations.
+- For editable Python builds, install development dependencies with
+  `uv sync --locked --only-group dev`, then run
+  `uv sync --inexact --no-dev --no-build-isolation-package mqt-{{ package }}`.
+  Run focused tests with `uv run --no-sync pytest <path>`.
+- Edit nanobind declarations and docstrings in `bindings/`. After binding
+  changes, run `uvx nox -s stubs` and check the affected signatures and
+  documentation, including constructors, in `python/mqt/{{ package }}/`. Never
+  edit generated `.pyi` files by hand.
 
-## Python
+{%- else %}
 
-- Set up build and test dependencies:
-  `uv sync --inexact --only-group build --only-group test`
-- Install package without build isolation (fast rebuilds):
-  `uv sync --inexact --no-dev --no-build-isolation-package mqt-{{ package }}`
-- Run tests: `uv run --no-sync pytest`
-- Nox test shortcuts: `uvx nox -s tests`, `uvx nox -s minimums`
-- Python 3.15 variants: `uvx nox -s tests-3.15`, `uvx nox -s minimums-3.15`
+## Python package
 
-{%- elif project_type == "pure-python" %}
-
-## Python
-
-- Install package: `uv sync`
-- Run tests: `uv run pytest`
-- Nox test shortcuts: `uvx nox -s tests`, `uvx nox -s minimums`
-- Python 3.15 variants: `uvx nox -s tests-3.15`, `uvx nox -s minimums-3.15`
+The package lives in `src/mqt/{{ package }}/` and its tests in `tests/`. Install
+the package and development dependencies with `uv sync`. Run focused tests with
+`uv run pytest <path>`.
 
 {%- endif %}
+
+## Validation
+
+- Prefer one Python version during development. Choose a session from
+  `uvx nox --list`. Run `uvx nox -s tests` for the supported versions or
+  `uvx nox -s minimums` for minimum dependencies.
+- Before handoff, run `uvx nox -s lint`. Check new untracked files separately
+  with `uvx prek run --files <paths>`. Inspect the final diff and status. Rerun
+  affected checks after edits. All hooks must pass before submission. Report
+  what ran on the final version and any gaps.
+
+Measure performance when requested or needed for a decision. For an
+optimization, identify which inputs should benefit. Check a workload outside the
+tuning set and a case that could regress. Compare end-to-end cost and output
+quality under equivalent conditions. Report revisions, workloads, variation and
+limits. Treat noisy differences as inconclusive. Keep ad hoc experiments outside
+the repository unless requested.
 
 ## Documentation
 
-- Sources: `docs/`
-- Build docs locally: `uvx nox --non-interactive -s docs`
-- Link check: `uvx nox -s docs -- -b linkcheck`
+Write “MQT {{name}}” in full in documentation, comments and public text. Use
+established terminology consistently. Explain unfamiliar terms once. Write for
+someone new to the task. Integrate changes into the existing explanation and
+keep prompts, review history and abandoned designs out of code and public text.
 
-## Tech Stack
+Apply
+[Orwell's writing rules](https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/politics-and-the-english-language/)
+and [Simplified Technical English](https://www.asd-ste100.org/) principles. Use
+plain words, active verbs and one term per concept. Preserve precision and
+natural flow.
 
-### General
+Edit MyST sources in `docs/`. Check examples and generated API references with
+`uvx nox --non-interactive -s docs`. Use
+`uvx nox --non-interactive -s docs -- -b linkcheck` to check external links.
 
-- `prek` for pre-commit hooks
+{%- if has_changelog_and_upgrade_guide %}
 
-{%- if project_type == "c++-python" %}
-
-### C++
-
-- Targets Linux (glibc 2.28+), macOS (11.0+), and Windows on x86_64 and arm64
-  architectures
-- C++20
-- CMake 3.28+
-- `FetchContent` for dependency management (configured in
-  `cmake/ExternalDependencies.cmake`)
-- `clang-format` and `clang-tidy` for formatting/linting (see `.clang-format`
-  and `.clang-tidy`)
-- GoogleTest for unit tests (located in `test/`)
-
-{%- endif %}
-
-### Python
-
-- Python 3.11.5+ {%- if project_type == "c++-python" %}
-- Split-mode Stable ABI wheels: `cp311-abi3` for GIL-enabled CPython 3.11+ and
-  `cp315-abi3t` for free-threaded CPython 3.15+
-- `scikit-build-core` as build backend
-- `nanobind` for bindings {%- endif %}
-- uv for installation, packaging, and tooling
-- Ruff for formatting and linting (configured in `pyproject.toml`)
-- ty for type checking
-- `pytest` for unit tests (located in `test/python/`)
-- Nox for task orchestration (tests, linting, docs)
-
-### Documentation
-
-- Sphinx
-- MyST (Markdown)
-- Furo theme {%- if project_type == "c++-python" %}
-- Breathe for C++ API docs {%- endif %}
-
-## Development Guidelines
-
-### General
-
-- MUST use the full project name, MQT {{name}}, in documentation, code comments,
-  and public text.
-
-- MUST read and follow `docs/ai_usage.md`. A human must review and understand
-  all AI-assisted work. AI assistance must not be used for contributions to
-  issues labeled `good first issue`.
-
-- MUST run `uvx nox -s lint` after every batch of changes. This runs the full
-  `prek` hook set from `.pre-commit-config.yaml` (including `ruff`, `typos`,
-  `ty`, formatting, and metadata checks). All hooks must pass before submitting.
-
-- MUST cover features and bug fixes with tests of intended behavior or a
-  concrete regression. Existing coverage is sufficient when it already protects
-  the changed behavior. NEVER test provisional implementation choices that are
-  not part of the supported contract.
-
-- MUST first look for an existing test to extend with a relevant assertion or
-  parameter before adding a separate test. Add a new test only when the behavior
-  does not fit the existing tests.
-
-- MUST NOT add tests solely for routine maintenance such as dependency or
-  version bumps, metadata updates, formatting, or documentation edits. Run the
-  relevant existing checks instead.
-
-- MUST place tests in the repository's corresponding test tree, organized by the
-  component that owns the behavior. NEVER place tests or test fixtures in
-  production source or tool directories. Reserve tool- or CLI-level subprocess
-  tests for contracts that cannot be exercised meaningfully through a lower-
-  level public API. Normal test targets and dependencies belong in the test
-  build; avoid promoting an otherwise optional production tool into the default
-  build solely for subprocess testing.
-
-- MUST follow existing code style by checking neighboring files for patterns.
-
-- MUST write code comments, documentation, tests, changelog entries, and public
-  text for the final design. NEVER preserve prompts, review chronology, former
-  names, or abandoned approaches unless they remain necessary user-facing
-  context.
-
-- MUST apply
-  [Orwell's six rules for writing](https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/politics-and-the-english-language/)
-  to every category of prose, including reasoning, descriptions, commit
-  messages, documentation, docstrings, comments, test text, diagnostics, and
-  handoffs:
-
-  1. Do not use a familiar metaphor, simile, or other figure of speech.
-  2. Use a short word when it has the same meaning as a long word.
-  3. Remove every word that does not add meaning.
-  4. Use active voice when possible.
-  5. Use everyday English instead of a foreign phrase, scientific word, or
-     jargon term when this does not reduce precision.
-  6. Break a rule before it makes the text unclear, incorrect, or needlessly
-     difficult to read.
-
-- MUST apply the relevant principles of
-  [ASD-STE100 Simplified Technical English](https://www.asd-ste100.org/): use
-  short, direct sentences; give each sentence one main idea; use one term for
-  one meaning; and use explicit nouns instead of vague pronouns. These are
-  mandatory style rules, not a claim of formal ASD-STE100 compliance.
-
-- MUST base terminology and phrasing on existing usage in the repository and on
-  established precedents in the communities the repository draws from. Use the
-  established term that most precisely matches the concept. If communities use
-  different terms, explain the mapping once. NEVER invent synonyms for variety.
-
-- MUST remove obsolete scaffolding and diagnostic suppressions before handoff.
-  Keep a workaround or suppression only when it is still necessary, scope it as
-  narrowly as possible, and document the technical reason. {%- if
-  has_changelog_and_upgrade_guide %}
-
-- MUST add changelog entries for noteworthy changes to behavior, compatibility,
-  security, or performance. Judge significance by user impact, not diff size.
-
-- MUST NOT add changelog entries for minor documentation edits, formatting,
-  test-only changes, or internal maintenance without noteworthy user impact,
-  unless explicitly requested.
-
-- MUST update `UPGRADING.md` when users need migration instructions. SHOULD also
-  explain significant new features or workflows there when the additional
-  context helps users.
-
-- MUST format changelog entries with the pull request reference and every
-  contributing author, for example `([#123]) ([**@username**])`, and define the
-  corresponding links at the bottom of `CHANGELOG.md`. {%- endif %}
-
-- AI assistance MUST be disclosed in the PR description.
-
-- Commit-level `Assisted-by: [Model Name] via [Tool Name]` trailers are
-  recommended, not required. For example:
-  `Assisted-by: Claude Sonnet 4.6 via GitHub Copilot`. Do not rewrite otherwise
-  valid history solely to add one.
-
-- NEVER modify files that start with "This file has been generated from an
-  external template. Please do not modify it directly." These files are managed
-  by
-  [the MQT templates action](https://github.com/munich-quantum-toolkit/templates)
-  and changes will be overwritten.
-
-- PREFER running targeted tests over the full test suite during development.
-
-### GitHub Issues and Pull Requests
-
-- MAY create, submit, and edit pull requests; create and manage issues; and
-  comment on issues or pull requests when the task explicitly authorizes that
-  external action. A single authorization may cover a clearly scoped task;
-  per-message approval is not required. Actions outside that scope require fresh
-  authorization. The human remains responsible for reviewing all submitted work.
-- MUST use the repository's pull request template when one is present.
-- MUST focus PR descriptions on what changed, why, and any dependencies or
-  migration details reviewers need. Omit validation commands, test counts, and
-  pass/fail summaries because CI reports these results. Mention tests added or
-  changed only when they help explain behavior or regression coverage.
-- Every agent-authored or agent-edited public text body MUST begin with
-  `🤖 *AI text below* 🤖` on its first line. This applies to issue and pull
-  request descriptions, review bodies, inline review comments, issue comments,
-  replies, and other submitted text bodies; titles are exempt.
-- When editing human-authored public text, preserve its original content and add
-  the disclosure at the beginning of the edited field.
-- MUST keep external communication accurate, specific, and non-repetitive; do
-  not post low-quality or unsolicited comments.
-- When reviewing a contribution, MUST focus findings on substantive correctness,
-  contracts, maintainability, tests, documentation, licensing, and validation.
-  NEVER report a missing optional AI-attribution trailer as a review finding.
-
-{%- if project_type == "c++-python" %}
-
-### C++
-
-- MUST use Doxygen-style comments.
-- MUST use `#pragma once` for header guards.
-- MUST regenerate stubs via `uvx nox -s stubs` when files in `bindings/` are
-  added or modified.
-- NEVER edit `.pyi` files in `python/mqt/{{ package }}/` manually; they are
-  auto-generated by `nanobind.stubgen`.
-- PREFER C++20 STL features over custom implementations.
+Add `CHANGELOG.md` entries for noteworthy changes to behavior, compatibility,
+security or performance. Omit routine maintenance. Link the PR and every
+contributing author, e.g. `([#123]) ([**@username**])`, and define the links at
+the end of the file. Update `UPGRADING.md` for required migrations and explain
+significant new workflows there when useful.
 
 {%- endif %}
 
-### Python
+## Reviews and public contributions
 
-- MUST use Google-style docstrings
-- PREFER running a single Python version over the full test suite during
-  development.
-- PREFER fixing reported warnings over suppressing them (e.g., with `# noqa`
-  comments for Ruff). Only add ignore rules when necessary and document why.
-- PREFER fixing typing issues reported by ty before adding suppression comments
-  (`# ty: ignore[code]`); suppressions are sometimes necessary for incompletely
-  typed libraries (e.g., Qiskit).
-
-## Self-Review Checklist
-
-- Did `uvx nox -s lint` pass without errors?
-- Are all relevant changes adequately covered by tests?
-- Were any agent-authored issue or pull request texts explicitly authorized and
-  marked with the required visible disclosure? {%- if project_type ==
-  "c++-python" %}
-- Were Python stubs regenerated via `uvx nox -s stubs` if bindings were
-  modified? {%- endif %} {%- if has_changelog_and_upgrade_guide %}
-- Does the changelog cover noteworthy user impact and omit routine maintenance?
-- Does the upgrade guide include needed migration instructions and, where
-  useful, context for significant new features or workflows? {%- endif %}
+- Focus reviews on correctness, contracts, maintainability, tests,
+  documentation, licensing and validation. Separate defects from preferences.
+- Require explicit authorization before pushing, posting public text or changing
+  remote state. One authorization covers the agreed scope. Obtain fresh
+  authorization outside it. Never publish secrets or personal data.
+- Follow the repository's PR template. Explain the change, its motivation,
+  dependencies and any migration steps. Leave routine validation commands,
+  counts and results to CI. Mention tests when they explain behavior or a
+  regression.
+- Start every agent-authored or agent-edited public text body with
+  `🤖 *AI text below* 🤖` on its first line, including comments, reviews and
+  replies. Titles are exempt. Preserve human-authored content when editing.
+- Describe AI assistance in the PR description. Preserve human co-authorship.
+  The recommended AI credit is `Assisted-by: [Model Name] via [Tool Name]`.
+  Never list AI as a co-author. Do not flag a missing optional trailer or
+  rewrite history solely to add it.
+- Humans must review and understand AI-assisted work and test the code before
+  acceptance or merge. Do not work on `good first issue` tasks or post
+  unsolicited, repetitive or low-quality contributions.
