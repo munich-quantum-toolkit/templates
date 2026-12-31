@@ -10,6 +10,11 @@ releases may include breaking changes.
 
 ## [Unreleased]
 
+### Changed
+
+- 🤖 Streamline the generated agent guide and correct the test paths and Nox
+  session guidance for Python projects ([#576]) ([**@burgholzer**])
+
 ## [1.8.2] - 2026-12-30
 
 ### Changed
@@ -488,6 +493,7 @@ _If you are upgrading: please see [`UPGRADING.md`](UPGRADING.md#110)._
 
 <!-- PR links (sorted by PR number in descending order) -->
 
+[#576]: https://github.com/munich-quantum-toolkit/templates/pull/576
 [#573]: https://github.com/munich-quantum-toolkit/templates/pull/573
 [#572]: https://github.com/munich-quantum-toolkit/templates/pull/572
 [#571]: https://github.com/munich-quantum-toolkit/templates/pull/571
